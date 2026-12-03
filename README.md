@@ -1,7 +1,14 @@
 > [!NOTE]
-> ✨ **Release notes for workstream-frontend** — includes scope, test flows, and key links.
+> ✨ **Workstream project overview** — includes frontend release notes, backend setup, test flows, and key links.
 
-# Workstream Frontend Release Notes — Sep 7, 2026
+# Workstream Project Overview
+
+This repository contains the Workstream web application and its API:
+
+- `src/` — Next.js frontend.
+- `backend/` — FastAPI backend, database models, and Alembic migrations.
+
+## Frontend Release Notes — Sep 7, 2026
 
 | Service | Version | Date | Target branch |
 | :--- | :--- | :--- | :--- |
@@ -85,3 +92,27 @@ The environment is pre-configured with test accounts covering all role-based acc
 - **Data layer & state**: TanStack React Query (caching + optimistic updates), Zustand (modal state)
 - **Form validation**: Zod runtime schema validation across forms and API payloads
 - **Resilience**: React Error Boundary integration and self-seeding mock storage fallbacks for zero-setup deployments
+
+---
+
+## 🐍 Backend (FastAPI)
+
+The backend is in `backend/` and uses FastAPI, SQLAlchemy (async), PostgreSQL, Redis, and Alembic. It requires Python 3.13 or newer and [uv](https://docs.astral.sh/uv/).
+
+### Local setup
+
+Start PostgreSQL and Redis, then configure a local `backend/.env` file. Set the database connection (`DATABASE_URL` or the `POSTGRES_*` settings), `REDIS_URL`, application signing keys (`SECRET_KEY` and `token_secret_key`), and `BREVO_SMTP_KEY`. Use your own local values; never commit `.env` files or real credentials.
+
+From the repository root, run:
+
+```powershell
+cd backend
+uv sync --frozen
+uv run alembic upgrade head
+uv run python -m app.core.seed
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 4000
+```
+
+The API is available at `http://localhost:4000/task_management/api/v1`. Interactive API documentation is at `http://localhost:4000/docs`, and the health endpoint is `http://localhost:4000/health`.
+
+To connect the frontend to this local API, set `NEXT_PUBLIC_API_URL=http://localhost:4000/task_management/api/v1` in the frontend's local environment file. The frontend `.env.example` also documents the mock API option.
