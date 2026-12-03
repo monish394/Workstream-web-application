@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set Up Your Account | WorkStream</title>
+  <link rel="icon" type="image/png" href="/static/workstream-icon.png">
+  <link rel="shortcut icon" href="/static/workstream-icon.png">
+  <link rel="apple-touch-icon" href="/static/workstream-icon.png">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #f8fafc; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { text-decoration: none; }
+    .card { width: min(440px, 100%); overflow: hidden; background: white; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,.05), 0 8px 10px -6px rgba(0,0,0,.02); }
+    .content { padding: 36px 32px; }
+    .brand { display: block; width: 144px; height: 36px; object-fit: contain; margin: 0 auto 16px; }
+    h1 { margin: 0 0 6px; text-align: center; font-size: 22px; letter-spacing: -.5px; }
+    .subtitle { margin: 0; text-align: center; color: #64748b; font-size: 13.5px; line-height: 1.5; }
+    .status { min-height: 44px; display: flex; align-items: center; margin: 16px 0; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; color: #64748b; font-size: 12.5px; line-height: 1.35; }
+    .status.error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+    label { display: block; margin-bottom: 7px; color: #334155; font-size: 13px; font-weight: 700; }
+    .field { position: relative; }
+    input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; font-size: 14px; }
+    input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,.1); }
+    input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display: none; }
+    input[readonly] { background: #f8fafc; color: #64748b; cursor: not-allowed; }
+    .password-input { padding-right: 42px; }
+    .eye-button { position: absolute; right: 10px; bottom: 10px; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: #94a3b8; cursor: pointer; }
+    .form-group { margin-bottom: 16px; }
+    button[type="submit"] { width: 100%; height: 44px; border: 0; border-radius: 8px; background: #0d9488; color: white; font-weight: 700; cursor: pointer; }
+    button[type="submit"]:disabled { cursor: not-allowed; opacity: .55; }
+    .spinner { width: 16px; height: 16px; display: inline-block; margin-right: 8px; vertical-align: -3px; border: 2px solid rgba(255,255,255,.4); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .strength-slot { height: 50px; margin-top: 8px; }
+    .strength-head { display: flex; justify-content: space-between; margin-bottom: 5px; color: #64748b; font-size: 11px; }
+    .strength-bars { display: flex; gap: 4px; }
+    .strength-bars span { height: 4px; flex: 1; border-radius: 999px; background: #e2e8f0; }
+    .match { min-height: 20px; margin-top: 6px; font-size: 11.5px; color: #64748b; }
+    .match.good { color: #059669; }
+    .match.bad { color: #dc2626; }
+    @media (max-width: 640px) { .content { padding: 28px 20px; } }
+  </style>
+</head>
+<body>
+  <div id="invite-card" class="card">
+    <div class="content">
+      <a href="{{ frontend_url }}" aria-label="WorkStream home">
+        <img class="brand" src="/static/workstream-horizontal.png" alt="WorkStream">
+      </a>
+      <h1>Set Up Your Account</h1>
+      <p class="subtitle">Create your password to activate your WorkStream workspace</p>
+      <div class="status">Secure invitation setup. Create your password below.</div>
+      <form hx-post="/task_management/api/v1/auth/invites/accept" hx-target="#form-status" hx-swap="innerHTML"
+        hx-on::before-request="startSubmitting()" hx-on::after-request="finishSubmitting(event)"
+        onsubmit="return validateBeforeSubmit(event)">
+        <input type="hidden" name="token" value="{{ token }}">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" value="{{ user_email }}" readonly>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="field">
+            <input class="password-input" type="password" id="password" name="password" minlength="6" placeholder="Create a password" required oninput="updateStrength()">
+            <button class="eye-button" type="button" onclick="togglePassword()" aria-label="Show passwords">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="strength-slot">
+            <div class="strength-head"><span>Password Strength</span><span id="strength-label">Min. 6 characters</span></div>
+            <div class="strength-bars" id="strength-bars"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Confirm password</label>
+          <input class="password-input" type="password" id="confirm_password" minlength="6" placeholder="Confirm your password" required oninput="updateMatch()">
+          <div id="match" class="match">Must match the password entered above</div>
+        </div>
+        <div id="form-status"></div>
+        <button id="submit-button" type="submit" disabled>Activate Account</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    function updateStrength() {
+      var password = document.getElementById("password").value;
+      var score = password.length === 0 ? 0 : [
+        password.length >= 8,
+        /\d/.test(password),
+        /[^A-Za-z0-9]/.test(password),
+        password.length >= 10
+      ].filter(Boolean).length || 1;
+      var labels = ["Min. 6 characters", "Weak", "Fair", "Good", "Strong"];
+      var colors = ["#94a3b8", "#ef4444", "#f59e0b", "#3b82f6", "#10b981"];
+      document.getElementById("strength-label").textContent = labels[score];
+      document.getElementById("strength-label").style.color = colors[score];
+      Array.from(document.getElementById("strength-bars").children).forEach(function (bar, index) {
+        bar.style.background = index < score ? colors[score] : "#e2e8f0";
+      });
+      updateMatch();
+    }
+    function updateMatch() {
+      var password = document.getElementById("password").value;
+      var confirm = document.getElementById("confirm_password").value;
+      var match = document.getElementById("match");
+      if (!confirm) {
+        match.className = "match";
+        match.textContent = "Must match the password entered above";
+      } else if (password === confirm) {
+        match.className = "match good";
+        match.textContent = "Passwords match";
+      } else {
+        match.className = "match bad";
+        match.textContent = "Passwords do not match";
+      }
+      document.getElementById("submit-button").disabled =
+        password.length < 6 || !confirm || password !== confirm;
+    }
+    function startSubmitting() {
+      var button = document.getElementById("submit-button");
+      button.disabled = true;
+      button.innerHTML = '<span class="spinner"></span>Activating Account...';
+    }
+    function finishSubmitting(event) {
+      var button = document.getElementById("submit-button");
+      button.disabled = false;
+      button.textContent = "Activate Account";
+      if (event.detail.xhr.status >= 400) {
+        button.disabled =
+          !passwordsAreValid();
+      }
+    }
+    function passwordsAreValid() {
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirm_password").value;
+      return password.length >= 6 && password === confirmPassword;
+    }
+    function togglePassword() {
+      var inputs = document.querySelectorAll(".password-input");
+      inputs.forEach(function (input) {
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    }
+    function validateBeforeSubmit(event) {
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirm_password").value;
+      var status = document.getElementById("form-status");
+      if (password !== confirmPassword) {
+        event.preventDefault();
+        status.className = "status error";
+        status.textContent = "Passwords do not match.";
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+	{
+		"id": "todo",
+		"label": "To Do",
+		"color": "#64748b",
+		"isDefault": true,
+		"order": 1
+	},
+	{
+		"id": "in-progress",
+		"label": "In Progress",
+		"color": "#7c3aed",
+		"isDefault": true,
+		"order": 2
+	},
+	{
+		"id": "completed",
+		"label": "Completed",
+		"color": "#10b981",
+		"isDefault": true,
+		"order": 3
+	}
+]

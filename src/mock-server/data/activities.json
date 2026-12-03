@@ -1,0 +1,119 @@
+[
+	{
+		"userId": "1c7fc95f-5867-4cd6-99e5-257a741ad487",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "fbd629d8-a1dd-4a21-9870-5fee30f0e18b",
+		"type": "status_changed",
+		"message": "Bob Martinezz updated status of \"Biometric authentication flow\" to todo",
+		"isRead": false,
+		"id": "c238e95c-50f8-49ef-bf67-a642517197e5",
+		"createdAt": "2026-09-14T06:39:29.687Z"
+	},
+	{
+		"userId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"targetUserId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "b1b96ce4-a670-4d5e-8844-8964ce436f1d",
+		"type": "status_changed",
+		"message": "Team member updated status of \"kjal\" to todo",
+		"isRead": true,
+		"id": "ec8280d1-e31e-41ca-a759-d33b6ff6aaef",
+		"createdAt": "2026-09-09T15:25:18.590Z"
+	},
+	{
+		"userId": "usr-1",
+		"targetUserId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "b1b96ce4-a670-4d5e-8844-8964ce436f1d",
+		"type": "task_assigned",
+		"message": "Assigned task \"kjal\" to you",
+		"isRead": true,
+		"id": "56ea8315-4e4f-4d63-96a9-d257429ef1c4",
+		"createdAt": "2026-09-09T15:15:39.923Z"
+	},
+	{
+		"userId": "usr-1",
+		"targetUserId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "b1b96ce4-a670-4d5e-8844-8964ce436f1d",
+		"type": "task_created",
+		"message": "Created task \"kjal\"",
+		"isRead": true,
+		"id": "18c01ccf-3bb5-4cb9-9764-626a1eeca7d5",
+		"createdAt": "2026-09-09T15:15:39.879Z"
+	},
+	{
+		"userId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"targetUserId": "6fcb438e-8b40-4f12-bc0c-f3991ae27870",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "a9e4b834-67ad-4ff9-8610-28366362a5b2",
+		"type": "task_completed",
+		"message": "Alice Johnson updated status of \"Push notification service setup\" to completed",
+		"isRead": true,
+		"id": "7e9098e5-6ee8-441e-80c0-b4ab254b6db3",
+		"createdAt": "2026-09-09T12:47:45.533Z"
+	},
+	{
+		"userId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"targetUserId": "1c7fc95f-5867-4cd6-99e5-257a741ad487",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "fbd629d8-a1dd-4a21-9870-5fee30f0e18b",
+		"type": "status_changed",
+		"message": "Alice Johnson updated status of \"Biometric authentication flow\" to in-progress",
+		"isRead": true,
+		"id": "7adcabba-18fa-40da-9b1e-0ecbfa9e81b7",
+		"createdAt": "2026-09-09T12:47:20.177Z"
+	},
+	{
+		"userId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"targetUserId": "1c7fc95f-5867-4cd6-99e5-257a741ad487",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "fbd629d8-a1dd-4a21-9870-5fee30f0e18b",
+		"type": "status_changed",
+		"message": "Alice Johnson updated status of \"Biometric authentication flow\" to todo",
+		"isRead": true,
+		"id": "430a5dcf-1880-40c6-b391-b5b70cf0e2e2",
+		"createdAt": "2026-09-09T12:46:45.908Z"
+	},
+	{
+		"userId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"targetUserId": "6fcb438e-8b40-4f12-bc0c-f3991ae27870",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "a9e4b834-67ad-4ff9-8610-28366362a5b2",
+		"type": "status_changed",
+		"message": "Alice Johnson updated status of \"Push notification service setup\" to in-progress",
+		"isRead": true,
+		"id": "7f6e272a-d263-436f-a835-1f43cb1fd446",
+		"createdAt": "2026-09-09T12:46:34.777Z"
+	},
+	{
+		"userId": "1c7fc95f-5867-4cd6-99e5-257a741ad487",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "fbd629d8-a1dd-4a21-9870-5fee30f0e18b",
+		"type": "task_completed",
+		"message": "Bob Martinezz updated status of \"Biometric authentication flow\" to completed",
+		"isRead": true,
+		"id": "b4df7c1f-7c8d-4a06-a3b0-92c2842b5856",
+		"createdAt": "2026-09-09T06:43:58.244Z"
+	},
+	{
+		"userId": "8825c7d5-fbd6-49a7-84af-27dd3483fdf9",
+		"projectId": "proj-1",
+		"type": "status_changed",
+		"message": "zoro joined Workstream workspace",
+		"isRead": true,
+		"id": "0a94e942-d3fa-4a3a-aee9-29884d57c611",
+		"createdAt": "2026-09-09T06:25:01.309Z"
+	},
+	{
+		"userId": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"targetUserId": "6fcb438e-8b40-4f12-bc0c-f3991ae27870",
+		"projectId": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"taskId": "a9e4b834-67ad-4ff9-8610-28366362a5b2",
+		"type": "status_changed",
+		"message": "Alice Johnson updated status of \"Push notification service setup\" to todo",
+		"isRead": true,
+		"id": "d86f5a52-e7a0-4cd1-8a6a-40337ba12ece",
+		"createdAt": "2026-09-08T16:00:14.326Z"
+	}
+]

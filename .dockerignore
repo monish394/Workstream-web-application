@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.gitignore
+.husky
+README.md
+RELEASE_NOTES.md
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.log

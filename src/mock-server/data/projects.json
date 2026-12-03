@@ -1,0 +1,34 @@
+[
+	{
+		"id": "e8296200-3c4c-48f9-921f-1eb6480b3983",
+		"name": "Website Redesign",
+		"description": "Complete overhaul of the company marketing website with modern branding and improved UX.",
+		"status": "active",
+		"createdBy": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"memberIds": [
+			"57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+			"1c7fc95f-5867-4cd6-99e5-257a741ad487",
+			"106bf280-9b06-4bb4-9d06-232cab5aefd0"
+		],
+		"startDate": "2026-09-01",
+		"dueDate": "2026-10-15",
+		"createdAt": "2026-09-01T08:00:00.000Z",
+		"updatedAt": "2026-09-01T08:00:00.000Z"
+	},
+	{
+		"id": "c8a01cfa-1af9-4e86-8efd-9ca5e9758b57",
+		"name": "Mobile App Launch",
+		"description": "Build and deploy the cross-platform mobile app for iOS and Android with biometric authentication.",
+		"status": "active",
+		"createdBy": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"memberIds": [
+			"57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+			"1c7fc95f-5867-4cd6-99e5-257a741ad487",
+			"6fcb438e-8b40-4f12-bc0c-f3991ae27870"
+		],
+		"startDate": "2026-09-01",
+		"dueDate": "2026-11-30",
+		"createdAt": "2026-09-01T09:00:00.000Z",
+		"updatedAt": "2026-09-01T09:00:00.000Z"
+	}
+]

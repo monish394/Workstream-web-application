@@ -1,0 +1,78 @@
+[
+	{
+		"id": "57a06b85-bbf1-4b3e-a60c-3be77e39c55a",
+		"name": "Alice Johnson",
+		"email": "alice@workstream.io",
+		"password": "alice@123",
+		"role": "admin",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice",
+		"createdAt": "2024-01-10T08:00:00.000Z"
+	},
+	{
+		"id": "1c7fc95f-5867-4cd6-99e5-257a741ad487",
+		"name": "Bob Martinezz",
+		"email": "bob@workstream.io",
+		"password": "bob@123",
+		"role": "member",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
+		"createdAt": "2024-01-12T09:30:00.000Z"
+	},
+	{
+		"id": "106bf280-9b06-4bb4-9d06-232cab5aefd0",
+		"name": "Clara Nguyen",
+		"email": "clara@workstream.io",
+		"password": "hashed_password_3",
+		"role": "member",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Clara",
+		"createdAt": "2024-01-15T11:00:00.000Z"
+	},
+	{
+		"id": "6fcb438e-8b40-4f12-bc0c-f3991ae27870",
+		"name": "David Kim",
+		"email": "david@workstream.io",
+		"password": "hashed_password_4",
+		"role": "member",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
+		"createdAt": "2024-02-01T10:00:00.000Z"
+	},
+	{
+		"id": "cf7df8e7-7371-4206-a16c-1aed329f507c",
+		"name": "Eva Patel",
+		"email": "eva@workstream.io",
+		"password": "hashed_password_5",
+		"role": "member",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Eva",
+		"createdAt": "2024-02-05T14:00:00.000Z"
+	},
+	{
+		"name": "Monish Kumar",
+		"email": "monish@gmail.com",
+		"password": "password123",
+		"role": "member",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Monish%20Kumar",
+		"id": "dbe49f3e-1b01-4f60-819f-1dc43c66c269",
+		"createdAt": "2026-09-10T04:48:29.843Z"
+	},
+	{
+		"name": "Mk",
+		"email": "monish456ar@gmail.com",
+		"password": "newpassword123",
+		"role": "member",
+		"status": "active",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Mk",
+		"id": "37481366-e544-4f63-8d5c-213cc7fd560e",
+		"createdAt": "2026-09-11T05:06:55.879Z"
+	},
+	{
+		"name": "Abishek",
+		"email": "abhishekbganeshwadi@gmail.com",
+		"password": "pending_setup",
+		"role": "member",
+		"status": "pending",
+		"inviteToken": "07600dc7c7044736b60cee20497ddac66487218b02d9eb8e097f4802d8d7f8e3",
+		"inviteExpiresAt": "2026-09-13T05:10:46.232Z",
+		"avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Abishek",
+		"id": "f84e4a04-991f-402f-87fc-d9f56d5b1e49",
+		"createdAt": "2026-09-11T05:10:46.232Z"
+	}
+]
